@@ -21,10 +21,21 @@ public class Board
    */
   public Board()
   {
-   
-    /* your code here */ 
-
+    int tileCount = 0; // track tileValues index
+  
+    // fill gameboard in order
+    for (int r = 0; r < gameboard.length; r++)
+    {
+      for (int c = 0; c < gameboard[0].length; c++)
+      {
+        gameboard[r][c] = new Tile(tileValues[tileCount]);
+        tileCount++;
+  
+        // System.out.println(gameboard[r][c]); // used for testing only
+      }
+    }
   }
+  
 
  /** 
    * Returns a string representation of the board, getting the state of
@@ -37,11 +48,24 @@ public class Board
    */
   public String toString()
   {
- 
-    /* your code here */
- 
-    return "";
+  String result = ""; // build board string
+
+  // enhanced for loops to traverse gameboard
+  for (Tile[] row : gameboard)
+  {
+    for (Tile t : row)
+    {
+      // show value only if tile is face up, otherwise show hidden
+      if (t.isShowingValue())
+        result += t.getValue() + "\t";
+      else
+        result += t.getHidden() + "\t";
+    }
+    result += "\n"; // new row
   }
+
+  return result;
+}
 
   /** 
    * Determines if the board is full of tiles that have all been matched,

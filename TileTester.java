@@ -13,9 +13,30 @@ public class TileTester
 
   public static void main(String[] args)
   {
-    
-    /* your code here */
+    // create 3x4 gameboard
+    Tile[][] gameboard = new Tile[3][4];
+
+    int tileCount = 0; // track position in tileValues
+
+    // fill gameboard with Tiles
+    for (int r = 0; r < gameboard.length; r++)
+    {
+      for (int c = 0; c < gameboard[0].length; c++)
+      {
+        gameboard[r][c] = new Tile(tileValues[tileCount]);
+        tileCount++;
+      }
+    }
+
+    // display gameboard values
+    for (int r = 0; r < gameboard.length; r++)
+    {
+      for (int c = 0; c < gameboard[0].length; c++)
+      {
+        System.out.print(gameboard[r][c] + " ");
+      }
+      System.out.println();
+    }
   
-    
   }
 }
